@@ -41,7 +41,7 @@ import type { Context } from '@deepseek-ai/cordis'
 // Type-only service merges: sessions/workspaces controllers, the ui-workspace
 // navigation service face (ctx.uiWorkspace), locale dictionary seat, the
 // SlotRegistry, and the sidebar SlotMap.
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
+import type { SessionSearchItem } from '@deepseek-ai/dsh-api-session-controller/client'
 import type {} from '@deepseek-ai/dsh-api-workspace-controller/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
@@ -86,7 +86,10 @@ const TAB_OPEN_MODE: TabOpenMode = 'auto'
  * Required services (cordis fiber inject; 0.1.6 service roster). `uiWorkspace`
  * is the shipped navigation face this entry delegates selection to.
  */
-export const inject = ['slots', 'sessions', 'workspaces', 'uiWorkspace', 'locale']
+export const inject = [
+  'slots', 'sessions', 'workspaces', 'uiWorkspace', 'locale',
+  'uiSession', 'uiSession:sessionStatus',
+]
 
 /**
  * Register the grouped browser once the sidebar slot declaration is on the
@@ -151,9 +154,20 @@ export function apply(ctx: Context): void {
   }, '@dsh-xhl/workspace-groups: tab restore')
 
   const searchSessions: GroupsBrowserInjected['searchSessions'] = async (query, signal) => {
-    const result = await ctx.sessions.search(query, signal)
-    if (!result.ok) throw new Error(result.error.message)
-    return result.value
+    // DSH 0.4 replaced the unary `sessions.search(query)` result with the
+    // streamed `session/searchStream` endpoint (`matches` batches followed by
+    // one `done` frame, `hasMore` meaning "narrow the query"). Fold the stream
+    // into the shape the browser's search-state hook already consumes.
+    const items: SessionSearchItem[] = []
+    let hasMore = false
+    for await (const frame of ctx.sessions.searchStream({ query }, signal)) {
+      if (frame.type === 'matches') {
+        items.push(...frame.items)
+      } else if (frame.type === 'done') {
+        hasMore = frame.hasMore
+      }
+    }
+    return { items, hasMore }
   }
 
   const browserInjected = (): GroupsBrowserInjected => ({
@@ -193,9 +207,14 @@ export function apply(ctx: Context): void {
     },
     // Data-only verbs stay on the controllers.
     renameSession: async (sessionId, title) => {
-      const session = ctx.sessions.binding(sessionId)?.session
-      if (session === undefined) throw new Error(`unknown session "${sessionId}"`)
-      const result = await session.rename(title)
+      // DSH 0.4: bind through a retained reference (`sessions.using`).
+      // `binding(id)` only borrows an already-retained generation, so a
+      // session that is merely listed (not open) would otherwise be refused.
+      const result = await ctx.sessions.using(
+        sessionId,
+        { source: 'workspaceOperation' },
+        reference => reference.binding.session.rename(title),
+      )
       if (!result.ok) throw new Error(result.error.message)
     },
     renameWorkspace: async (workspaceId, title) => { await ctx.workspaces.rename(workspaceId, title) },

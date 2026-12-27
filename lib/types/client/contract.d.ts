@@ -8,8 +8,8 @@
  */
 import type { HostObservable, InjectFace, PropsLocale, PropsRuntime, PropsStore, SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots';
 import type { SessionId } from '@deepseek-ai/dsh-session/types';
-import type { SessionListState, SessionSearchResultItem } from '@deepseek-ai/dsh-api-session-controller/client';
-import type { SessionStatus, SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session/client';
+import type { SessionListState, SessionSearchItem } from '@deepseek-ai/dsh-api-session-controller/client';
+import type { SessionStatus, SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client';
 import type { WorkspaceId, WorkspaceSnapshot, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client';
 import type { createGroupsViewStore } from './stores.ts';
 import type { SessionTabsInstance, SessionTabsState } from './tab-store.ts';
@@ -34,7 +34,7 @@ export type GroupsBrowserInjected = {
     open: (sessionId: SessionId) => void;
     /** Search current visible conversation messages. */
     searchSessions: (query: string, signal: AbortSignal) => Promise<{
-        items: readonly SessionSearchResultItem[];
+        items: readonly SessionSearchItem[];
         hasMore: boolean;
     }>;
     /** Maximum number of merged rows rendered for one search. */

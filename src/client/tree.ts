@@ -6,14 +6,14 @@
  */
 import type {
   SessionListState,
-  SessionSearchResultItem,
+  SessionSearchItem,
   SessionSummary,
 } from '@deepseek-ai/dsh-api-session-controller/client'
 import type { WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
 // Type-only: the unified UI status snapshot. 0.1.6 把 running / pendingInteraction /
 // 未读完成提示收敛为 ui-session 的 SessionStatusSnapshot；SessionSummary.completed
 // 与 SessionListState.current 同时移除，当前会话改由 `mainView` 保留位推导。
-import type { SessionStatus, SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session/client'
+import type { SessionStatus, SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import { indexSubagentDescendants, type SubagentDescendantSummary } from './subagent-lineage.ts'
 import { effectiveCategories, orderedWorkspaceIds, resolveCategory } from '../core/matcher.ts'
@@ -335,7 +335,7 @@ export function deriveSearchMatches(
   config: GroupsConfig,
   query: string,
   archivedSessionIds: readonly SessionId[],
-  content: { items: readonly SessionSearchResultItem[]; hasMore: boolean },
+  content: { items: readonly SessionSearchItem[]; hasMore: boolean },
   limit: number,
 ): SearchMatchSet {
   const q = query.trim().toLowerCase()

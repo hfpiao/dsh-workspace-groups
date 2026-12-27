@@ -4,9 +4,9 @@
  * scans. Session visibility rules mirror the official ui-workspace tree
  * (blank rows only when current, archived excluded, subagent rows excluded).
  */
-import type { SessionListState, SessionSearchResultItem } from '@deepseek-ai/dsh-api-session-controller/client';
+import type { SessionListState, SessionSearchItem } from '@deepseek-ai/dsh-api-session-controller/client';
 import type { WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client';
-import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session/client';
+import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client';
 import type { SessionId } from '@deepseek-ai/dsh-session/types';
 import { type GroupsConfig, type ManualGroups } from '../core/types.ts';
 /** Pending interaction kinds with dedicated Workspace-row presentation. */
@@ -118,7 +118,7 @@ export interface SearchMatchSet {
  * (SearchBody) derives the pruned three-level tree from these ids.
  */
 export declare function deriveSearchMatches(list: SessionListState, workspaces: readonly WorkspaceView[], config: GroupsConfig, query: string, archivedSessionIds: readonly SessionId[], content: {
-    items: readonly SessionSearchResultItem[];
+    items: readonly SessionSearchItem[];
     hasMore: boolean;
 }, limit: number): SearchMatchSet;
 /** Search tree: group folders plus top-level (ungrouped) matched workspaces. */
