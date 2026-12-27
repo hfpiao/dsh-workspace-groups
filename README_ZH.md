@@ -5,7 +5,7 @@
 # @hfpiao-dsh/dsh-workspace-groups
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![DSH](https://img.shields.io/badge/DSH-0.1.7--rc.2-purple.svg)
+![DSH](https://img.shields.io/badge/DSH-0.4.0--rc.1-purple.svg)
 <img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-202724" alt="DeepSeek Harness plugin">
 
 > **DeepSeek Harness（DSH）Web 客户端插件：完整的工作区分组管理工具。**
@@ -13,6 +13,11 @@
 > **「分类文件夹 → 项目文件夹 → 会话」**，并围绕它提供完整的分组管理能力——
 > 手动建组、重命名/删除分组、拖拽归类、项目与分组的自由排序、规则自动归类、
 > 树形搜索。所有操作**即时生效并持久化**，对官方数据**零侵入**。
+
+> **社区 fork**：本仓库是 [`hfpiao/dsh-workspace-groups`](https://github.com/hfpiao/dsh-workspace-groups)，
+> fork 自 [`z-col/dsh-workspace-groups`](https://github.com/z-col/dsh-workspace-groups)。
+> 版本 `0.4.3` 适配 **DSH `0.4.0-rc.1`** 客户端契约（`engines.dsh: ^0.4.0-rc.1`），
+> 不再支持更早的 DSH 版本。
 
 典型场景：多个 DSH 插件项目（SkillsManagePlugins / Documentation-Driven AI Coding /
 DeepSeek峰谷小组件 等）归入一个「DSH 插件」分类文件夹，点开是各项目，再点开是各自会话；
@@ -180,13 +185,12 @@ DeepSeek峰谷小组件 等）归入一个「DSH 插件」分类文件夹，点�
 > 前置：已安装 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
 > （`dsh` 命令可用），并已初始化好目标 profile（如内置 `web`）。
 >
-> 版本对应：本插件 `0.3.x` 起对齐 `dsh 0.1.7-rc.2` 客户端契约
-> （`useSessionStatus` / `ctx.uiWorkspace` / `mainView` 选中模型）；
-> 运行在 `0.1.2-rc.1` 时代的 dsh 上请使用 `0.1.2`。
->
-> `0.3.0` 说明：`dsh 0.1.7` 把 `dsh-client-ui-primitives` 的整套图标从尺寸后缀
-> 改为字重后缀（`IconCloseFill14` → `IconCloseFillMedium` / `…Regular`，且不保留
-> 旧名别名），本版本所有调用点已直接改用新名。
+> 版本对应：本 fork 的 `0.4.3` 对齐 `dsh 0.4.0-rc.1` 客户端契约
+> （`engines.dsh: ^0.4.0-rc.1`）。搜索改用流式 `session.searchStream`
+> （替代已移除的一元 `session.search`），`SessionStatus` 类型改从
+> `dsh-client-ui-session-status` 读取，会话改名使用
+> `sessions.using(..., { source: 'workspaceOperation' }, ...)` 保有引用模式。
+> 上游 `0.3.x` 对应 `dsh 0.1.7-rc.2`；本 fork 不支持 0.4 之前的 DSH。
 
 ```sh
 dsh plugin --profile web add @hfpiao-dsh/dsh-workspace-groups
@@ -222,7 +226,7 @@ dsh plugin --profile web add github:hfpiao/dsh-workspace-groups
 ```
 
 这种方式会在 `dependencies` 写入
-`"dsh-workspace-groups": "github:hfpiao/dsh-workspace-groups"`（含版本/commit），
+`"@hfpiao-dsh/dsh-workspace-groups": "github:hfpiao/dsh-workspace-groups"`（含版本/commit），
 直接使用仓库内已提交的 `lib/` 产物，无需先发布。
 
 ## 卸载
@@ -406,6 +410,13 @@ scripts/
 
 ## 验证记录
 
+- 0.4.3（本 fork）：适配 **DSH 0.4.0-rc.1** —— `engines.dsh: ^0.4.0-rc.1`；
+  搜索用流式 `session.searchStream` 折叠回 `{ items, hasMore }`；会话状态类型改从
+  `dsh-client-ui-session-status` 导入；会话改名改用 `sessions.using`。Host/Client
+  两种 typecheck 通过、构建通过（含 client bundle purity 门）、186 个单测全绿
+  （vitest，11 个文件）；并在隔离的 `webtest` profile 实测：插件行 `active`，
+  分组树与会话标签条正常渲染，搜索返回分组结果，浏览器 console 无错误、无失败请求，
+  Host 输出无报错。
 - v0.1/v0.2 真实组合验证（headless Chrome + CDP 实操）：三层树顶替生效、分类正确、
   展开持久化、搜索保留归属；`workspace.json` / 会话落盘 / 官方 store 零侵入。
 - v0.3 真机验证 24/24（`scripts/verify-groups.mjs`：建组/拖拽/排序/收起/规则分类
@@ -496,4 +507,4 @@ scripts/
 
 ## License
 
-MIT
+MIT — 原版 `Copyright (c) 2026 zcol`；fork 修改部分 `Copyright (c) 2026 hfpiao`，详见 [LICENSE](./LICENSE)。

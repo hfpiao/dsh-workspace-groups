@@ -5,7 +5,7 @@
 # @hfpiao-dsh/dsh-workspace-groups
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![DSH](https://img.shields.io/badge/DSH-0.1.7--rc.2-purple.svg)
+![DSH](https://img.shields.io/badge/DSH-0.4.0--rc.1-purple.svg)
 <img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-202724" alt="DeepSeek Harness plugin">
 
 > **A DeepSeek Harness (DSH) web client plugin: a complete workspace grouping manager.**
@@ -15,6 +15,12 @@
 > drag-and-drop grouping, free ordering of projects and groups, rule-based
 > auto-classification, and tree-shaped search. Every action takes effect
 > **immediately and persists**, with **zero intrusion** on official data.
+
+> **Community fork**: this repository is
+> [`hfpiao/dsh-workspace-groups`](https://github.com/hfpiao/dsh-workspace-groups),
+> forked from [`z-col/dsh-workspace-groups`](https://github.com/z-col/dsh-workspace-groups).
+> Release `0.4.3` migrates the plugin to the **DSH `0.4.0-rc.1`** client contract
+> (`engines.dsh: ^0.4.0-rc.1`); earlier DSH releases are not supported by this fork.
 
 
 ## Screenshot
@@ -213,13 +219,13 @@
 > Prerequisite: [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
 > installed (`dsh` available) with a target profile initialized (e.g. the built-in `web`).
 >
-> Version pairing: `0.3.x` of this plugin targets the `dsh 0.1.7-rc.2` client
-> contract (`useSessionStatus` / `ctx.uiWorkspace` / the `mainView` selection
-> model); on a `0.1.2-rc.1`-era `dsh`, use `0.1.2`.
->
-> `0.3.0` note: `dsh 0.1.7` renamed the whole `dsh-client-ui-primitives` icon set
-> from size suffixes to weight suffixes (`IconCloseFill14` → `IconCloseFillMedium` /
-> `…Regular`, no legacy aliases); every call site now uses the new names directly.
+> Version pairing: `0.4.3` of this fork targets the `dsh 0.4.0-rc.1` client
+> contract (`engines.dsh: ^0.4.0-rc.1`). It uses the streamed
+> `session.searchStream` endpoint (replacing the removed unary `session.search`),
+> reads `SessionStatus` from `dsh-client-ui-session-status`, and keeps the
+> `sessions.using(..., { source: 'workspaceOperation' }, ...)` retention pattern
+> for session renames. Upstream `0.3.x` targeted `dsh 0.1.7-rc.2`; this fork does
+> not support DSH releases older than `0.4`.
 
 ```sh
 dsh plugin --profile web add @hfpiao-dsh/dsh-workspace-groups
@@ -255,9 +261,9 @@ curl http://127.0.0.1:3080/workspace-groups/config
 dsh plugin --profile web add github:hfpiao/dsh-workspace-groups
 ```
 
-This adds `"dsh-workspace-groups": "github:hfpiao/dsh-workspace-groups"` (pinned to
-version/commit) to `dependencies` instead. The GitHub distribution works from the
-committed `lib/` artifacts and requires no publish step.
+This adds `"@hfpiao-dsh/dsh-workspace-groups": "github:hfpiao/dsh-workspace-groups"`
+(pinned to version/commit) to `dependencies` instead. The GitHub distribution works
+from the committed `lib/` artifacts and requires no publish step.
 
 ## Uninstall
 
@@ -451,6 +457,14 @@ scripts/
 
 ## Verification record
 
+- 0.4.3 (this fork): rebuilt for **DSH 0.4.0-rc.1** — `engines.dsh: ^0.4.0-rc.1`,
+  streamed `session.searchStream` folded into `{ items, hasMore }`, session status
+  types imported from `dsh-client-ui-session-status`, and renames through
+  `sessions.using`; host and client typechecks pass, build passes (including the
+  client-bundle purity gate), 186 unit tests green (vitest, 11 files), and verified
+  in an isolated `webtest` profile: plugin row `active`, grouped tree + session tabs
+  render, search returns grouped results, console has no errors and no failed
+  requests, host output has no errors.
 - v0.1/v0.2 real-combination verification (headless Chrome + CDP): three-level tree takeover,
   correct classification, expansion persistence, search keeps workspace membership;
   `workspace.json` / session on-disk / official store: zero intrusion.
@@ -541,4 +555,4 @@ scripts/
 
 ## License
 
-MIT
+MIT — original `Copyright (c) 2026 zcol`; fork modifications `Copyright (c) 2026 hfpiao`. See [LICENSE](./LICENSE).
