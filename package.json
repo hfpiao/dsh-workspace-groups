@@ -1,5 +1,5 @@
 {
-  "name": "@dsh-xhl/workspace-groups",
+  "name": "@hfpiao-dsh/dsh-workspace-groups",
   "version": "0.4.3",
   "description": "Complete workspace grouping manager for the DSH web sidebar: 分类 → 项目 → 会话 three-level tree, manual group create/rename/delete, drag-and-drop grouping & ordering with insertion indicator, rule-based auto-classification, tree search. Sidecar YAML + runtime overlay, zero core-storage intrusion.",
   "keywords": [
@@ -20,7 +20,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/z-col/dsh-workspace-groups"
+    "url": "https://github.com/hfpiao/dsh-workspace-groups.git"
   },
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",

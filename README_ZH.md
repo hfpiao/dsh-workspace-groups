@@ -2,7 +2,7 @@
   <a href="./README.md">English</a> · <strong>简体中文</strong>
 </p>
 
-# @dsh-xhl/workspace-groups
+# @hfpiao-dsh/dsh-workspace-groups
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![DSH](https://img.shields.io/badge/DSH-0.1.7--rc.2-purple.svg)
@@ -20,7 +20,7 @@ DeepSeek峰谷小组件 等）归入一个「DSH 插件」分类文件夹，点�
 
 ## 截图
 
-<img src="screenshot.png" alt="@dsh-xhl/workspace-groups 工作区分组管理" width="280" />
+<img src="screenshot.png" alt="@hfpiao-dsh/dsh-workspace-groups 工作区分组管理" width="280" />
 
 ## 特性
 
@@ -189,14 +189,14 @@ DeepSeek峰谷小组件 等）归入一个「DSH 插件」分类文件夹，点�
 > 旧名别名），本版本所有调用点已直接改用新名。
 
 ```sh
-dsh plugin --profile web add @dsh-xhl/workspace-groups
+dsh plugin --profile web add @hfpiao-dsh/dsh-workspace-groups
 ```
 
 这会自动：
 
 1. 在 `~/.dsh/profiles/web/package.json` 的 `dependencies` 加入
-   `"@dsh-xhl/workspace-groups": "^0.3.0"`
-2. 在 `dsh.profile.bundles` 末尾追加 `"@dsh-xhl/workspace-groups"`
+   `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.3"`
+2. 在 `dsh.profile.bundles` 末尾追加 `"@hfpiao-dsh/dsh-workspace-groups"`
 3. 运行 pnpm 安装并校验 bundle 层
 
 **安装后重启 web profile**（bundle 与 host 半只有在重启后才会被加载）：
@@ -210,7 +210,7 @@ dsh web
 
 ```sh
 dsh --profile web --dump-config | grep -A3 workspace-groups
-# 应出现 - id: workspace-groups / name: @dsh-xhl/workspace-groups / config: {}
+# 应出现 - id: workspace-groups / name: @hfpiao-dsh/dsh-workspace-groups / config: {}
 curl http://127.0.0.1:3080/workspace-groups/config
 # 应返回 sidecar YAML 解析后的 JSON
 ```
@@ -218,25 +218,25 @@ curl http://127.0.0.1:3080/workspace-groups/config
 ### 备选：从 GitHub 安装
 
 ```sh
-dsh plugin --profile web add github:z-col/dsh-workspace-groups
+dsh plugin --profile web add github:hfpiao/dsh-workspace-groups
 ```
 
 这种方式会在 `dependencies` 写入
-`"dsh-workspace-groups": "github:z-col/dsh-workspace-groups"`（含版本/commit），
+`"dsh-workspace-groups": "github:hfpiao/dsh-workspace-groups"`（含版本/commit），
 直接使用仓库内已提交的 `lib/` 产物，无需先发布。
 
 ## 卸载
 
 ```sh
-dsh plugin --profile web remove @dsh-xhl/workspace-groups
+dsh plugin --profile web remove @hfpiao-dsh/dsh-workspace-groups
 ```
 
 这会自动从 `dependencies` 删除该依赖并从 `dsh.profile.bundles` 移除对应行。
 同样需要**重启 web profile** 后生效。
 
 > 手动等价做法（任选其一，不要重复）：编辑 `~/.dsh/profiles/web/package.json`，
-> 从 `dependencies` 删除 `@dsh-xhl/workspace-groups` 行、从 `dsh.profile.bundles`
-> 删除 `"@dsh-xhl/workspace-groups"`，然后在该目录 `pnpm install`。
+> 从 `dependencies` 删除 `@hfpiao-dsh/dsh-workspace-groups` 行、从 `dsh.profile.bundles`
+> 删除 `"@hfpiao-dsh/dsh-workspace-groups"`，然后在该目录 `pnpm install`。
 
 ## 分类配置（sidecar）
 

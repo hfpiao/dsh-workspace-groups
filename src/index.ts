@@ -38,7 +38,7 @@ import {
 } from './host-tabs.ts'
 
 /** Plugin identity for cordis.yml rows. */
-export const name = '@dsh-xhl/workspace-groups'
+export const name = '@hfpiao-dsh/dsh-workspace-groups'
 
 /** Services required before mounting: the webserver route. */
 export const inject = ['webServer']
@@ -137,7 +137,7 @@ export function apply(ctx: GroupsContext): void {
       })
       res.end(req.method === 'HEAD' ? undefined : body)
     },
-  }), '@dsh-xhl/workspace-groups: /workspace-groups/config route')
+  }), '@hfpiao-dsh/dsh-workspace-groups: /workspace-groups/config route')
 
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
@@ -199,7 +199,7 @@ export function apply(ctx: GroupsContext): void {
       })
       res.end(body)
     },
-  }), '@dsh-xhl/workspace-groups: /workspace-groups/tabs route')
+  }), '@hfpiao-dsh/dsh-workspace-groups: /workspace-groups/tabs route')
 
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
@@ -242,5 +242,5 @@ export function apply(ctx: GroupsContext): void {
       })
       res.end(body)
     },
-  }), '@dsh-xhl/workspace-groups: /workspace-groups/manual route')
+  }), '@hfpiao-dsh/dsh-workspace-groups: /workspace-groups/manual route')
 }

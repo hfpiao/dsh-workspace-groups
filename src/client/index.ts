@@ -98,7 +98,7 @@ export const inject = [
  * @param ctx - client root context.
  */
 export function apply(ctx: Context): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), '@dsh-xhl/workspace-groups: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { zh, en }), '@hfpiao-dsh/dsh-workspace-groups: dictionaries')
 
   // ONE store, ONE scope. The tab store is seated only by the
   // `sidebar.workspaces` entry below (scope root); the strip reads it as a
@@ -128,7 +128,7 @@ export function apply(ctx: Context): void {
       })
     })
     return () => { stop() }
-  }, '@dsh-xhl/workspace-groups: tab persistence')
+  }, '@hfpiao-dsh/dsh-workspace-groups: tab persistence')
 
   // Hydrate once from the host, then open the write gate.
   //
@@ -151,7 +151,7 @@ export function apply(ctx: Context): void {
       if (!cancelled) hydrated = true
     })
     return () => { cancelled = true }
-  }, '@dsh-xhl/workspace-groups: tab restore')
+  }, '@hfpiao-dsh/dsh-workspace-groups: tab restore')
 
   const searchSessions: GroupsBrowserInjected['searchSessions'] = async (query, signal) => {
     // DSH 0.4 replaced the unary `sessions.search(query)` result with the
@@ -259,7 +259,7 @@ export function apply(ctx: Context): void {
       store: createGroupsViewStore(),
       inject: browserInjected,
       locale: NS,
-      registrant: '@dsh-xhl/workspace-groups',
+      registrant: '@hfpiao-dsh/dsh-workspace-groups',
     },
     GroupsBrowser,
   ))

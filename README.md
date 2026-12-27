@@ -2,7 +2,7 @@
   <strong>English</strong> · <a href="./README_ZH.md">简体中文</a>
 </p>
 
-# @dsh-xhl/workspace-groups
+# @hfpiao-dsh/dsh-workspace-groups
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![DSH](https://img.shields.io/badge/DSH-0.1.7--rc.2-purple.svg)
@@ -19,7 +19,7 @@
 
 ## Screenshot
 
-<img src="screenshot.png" alt="@dsh-xhl/workspace-groups workspace grouping manager" width="280" />
+<img src="screenshot.png" alt="@hfpiao-dsh/dsh-workspace-groups workspace grouping manager" width="280" />
 
 ## Features
 
@@ -222,14 +222,14 @@
 > `…Regular`, no legacy aliases); every call site now uses the new names directly.
 
 ```sh
-dsh plugin --profile web add @dsh-xhl/workspace-groups
+dsh plugin --profile web add @hfpiao-dsh/dsh-workspace-groups
 ```
 
 This automatically:
 
-1. Adds `"@dsh-xhl/workspace-groups": "^0.3.0"` to `dependencies` in
+1. Adds `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.3"` to `dependencies` in
    `~/.dsh/profiles/web/package.json`
-2. Appends `"@dsh-xhl/workspace-groups"` to `dsh.profile.bundles`
+2. Appends `"@hfpiao-dsh/dsh-workspace-groups"` to `dsh.profile.bundles`
 3. Runs pnpm install and validates the bundle layer
 
 **Restart the web profile after installing** (both the bundle and the host half only load
@@ -244,7 +244,7 @@ Verify the install:
 
 ```sh
 dsh --profile web --dump-config | grep -A3 workspace-groups
-# expect: - id: workspace-groups / name: @dsh-xhl/workspace-groups / config: {}
+# expect: - id: workspace-groups / name: @hfpiao-dsh/dsh-workspace-groups / config: {}
 curl http://127.0.0.1:3080/workspace-groups/config
 # expect: the sidecar YAML parsed as JSON
 ```
@@ -252,25 +252,25 @@ curl http://127.0.0.1:3080/workspace-groups/config
 ### Alternative: install from GitHub
 
 ```sh
-dsh plugin --profile web add github:z-col/dsh-workspace-groups
+dsh plugin --profile web add github:hfpiao/dsh-workspace-groups
 ```
 
-This adds `"dsh-workspace-groups": "github:z-col/dsh-workspace-groups"` (pinned to
+This adds `"dsh-workspace-groups": "github:hfpiao/dsh-workspace-groups"` (pinned to
 version/commit) to `dependencies` instead. The GitHub distribution works from the
 committed `lib/` artifacts and requires no publish step.
 
 ## Uninstall
 
 ```sh
-dsh plugin --profile web remove @dsh-xhl/workspace-groups
+dsh plugin --profile web remove @hfpiao-dsh/dsh-workspace-groups
 ```
 
 This removes the dependency from `dependencies` and the matching line from
 `dsh.profile.bundles`. A **web profile restart** is required for it to take effect.
 
 > Manual equivalent (pick one, don't repeat): edit `~/.dsh/profiles/web/package.json`,
-> remove the `@dsh-xhl/workspace-groups` line from `dependencies` and
-> `"@dsh-xhl/workspace-groups"` from `dsh.profile.bundles`, then run `pnpm install` in
+> remove the `@hfpiao-dsh/dsh-workspace-groups` line from `dependencies` and
+> `"@hfpiao-dsh/dsh-workspace-groups"` from `dsh.profile.bundles`, then run `pnpm install` in
 > that directory.
 
 ## Classification config (sidecar)
