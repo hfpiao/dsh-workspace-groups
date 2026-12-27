@@ -202,7 +202,7 @@ dsh plugin --profile web add @hfpiao-dsh/dsh-workspace-groups
 这会自动：
 
 1. 在 `~/.dsh/profiles/web/package.json` 的 `dependencies` 加入
-   `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.4"`
+   `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.5"`
 2. 在 `dsh.profile.bundles` 末尾追加 `"@hfpiao-dsh/dsh-workspace-groups"`
 3. 运行 pnpm 安装并校验 bundle 层
 
@@ -413,7 +413,7 @@ scripts/
 
 ## 验证记录
 
-- 0.4.3–0.4.4（本 fork）：适配 **DSH 0.4.0-rc.1** —— `engines.dsh: ^0.4.0-rc.1`；
+- 0.4.3–0.4.5（本 fork）：适配 **DSH 0.4.0-rc.1** —— `engines.dsh: ^0.4.0-rc.1`；
   搜索用流式 `session.searchStream` 折叠回 `{ items, hasMore }`；会话状态类型改从
   `dsh-client-ui-session-status` 导入；会话改名改用 `sessions.using`。Host/Client
   两种 typecheck 通过、构建通过（含 client bundle purity 门）、186 个单测全绿
