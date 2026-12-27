@@ -202,7 +202,7 @@ dsh plugin --profile web add @hfpiao-dsh/dsh-workspace-groups
 这会自动：
 
 1. 在 `~/.dsh/profiles/web/package.json` 的 `dependencies` 加入
-   `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.5"`
+   `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.6"`
 2. 在 `dsh.profile.bundles` 末尾追加 `"@hfpiao-dsh/dsh-workspace-groups"`
 3. 运行 pnpm 安装并校验 bundle 层
 
@@ -413,7 +413,7 @@ scripts/
 
 ## 验证记录
 
-- 0.4.3–0.4.5（本 fork）：适配 **DSH 0.4.0-rc.1** —— `engines.dsh: ^0.4.0-rc.1`；
+- 0.4.3–0.4.6（本 fork）：适配 **DSH 0.4.0-rc.1** —— `engines.dsh: ^0.4.0-rc.1`；
   搜索用流式 `session.searchStream` 折叠回 `{ items, hasMore }`；会话状态类型改从
   `dsh-client-ui-session-status` 导入；会话改名改用 `sessions.using`。Host/Client
   两种 typecheck 通过、构建通过（含 client bundle purity 门）、186 个单测全绿
@@ -422,6 +422,7 @@ scripts/
   Host 输出无报错。
   0.4.4 清理 npm 包元数据（author/contributors、description、publish registry），
   并把 README 的图片/链接目标改成绝对地址以适配 npmjs.com 显示。
+  0.4.6 修复 overlay 里残留已删除工作区的 assignment 时删除分组被 Host 拒绝的问题。
 - v0.1/v0.2 真实组合验证（headless Chrome + CDP 实操）：三层树顶替生效、分类正确、
   展开持久化、搜索保留归属；`workspace.json` / 会话落盘 / 官方 store 零侵入。
 - v0.3 真机验证 24/24（`scripts/verify-groups.mjs`：建组/拖拽/排序/收起/规则分类

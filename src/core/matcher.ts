@@ -206,3 +206,68 @@ export function moveAfter(list: readonly string[], id: string, afterId: string |
   rest.splice(index + 1, 0, id)
   return rest
 }
+
+/** Minimal workspace facts needed to compute a group deletion. */
+export interface CategoryWorkspaceRef {
+  readonly workspaceId: string
+  readonly path: string
+  readonly title: string
+}
+
+/**
+ * Compute the overlay after deleting a category: every live member becomes
+ * top-level (`null`), stale assignment entries pointing at the deleted category
+ * are dropped, and its order entries are removed. Also updates the rule rename/
+ * hide maps so a deleted rule category stays inert.
+ * @param config - sidecar rules.
+ * @param manual - normalized runtime overlay.
+ * @param name - display key of the category being deleted.
+ * @param workspaces - current live workspaces.
+ * @returns the next normalized overlay.
+ */
+export function deleteCategoryOverlay(
+  config: GroupsConfig,
+  manual: Required<ManualGroups>,
+  name: string,
+  workspaces: readonly CategoryWorkspaceRef[],
+): Required<ManualGroups> {
+  const originalRule = originalRuleNameForDisplay(config.categories, manual, name)
+  const assignments: Record<string, string | null> = { ...manual.assignments }
+  const liveIds = new Set(workspaces.map(workspace => workspace.workspaceId))
+  for (const workspace of workspaces) {
+    if (resolveCategory(config, manual, workspace.workspaceId, workspace.path, workspace.title) === name) {
+      assignments[workspace.workspaceId] = null
+    }
+  }
+  // Assignments can outlive the workspace they name (a workspace was deleted
+  // without touching the overlay). The Host validates every assignment value
+  // against the remaining categories, so leftover references to the deleted
+  // group must be nulled (live) or removed (stale) or the save is rejected.
+  for (const [workspaceId, category] of Object.entries(assignments)) {
+    if (category !== name) continue
+    if (liveIds.has(workspaceId)) assignments[workspaceId] = null
+    else delete assignments[workspaceId]
+  }
+  const workspaceOrder = Object.fromEntries(
+    Object.entries(manual.workspaceOrder).filter(([key]) => key !== name),
+  )
+  const categoryOrder = manual.categoryOrder.filter(key => key !== name)
+  if (originalRule !== undefined) {
+    return {
+      categories: manual.categories,
+      assignments,
+      categoryOrder,
+      workspaceOrder,
+      renamed: Object.fromEntries(Object.entries(manual.renamed).filter(([key]) => key !== originalRule)),
+      hidden: manual.hidden.includes(originalRule) ? manual.hidden : [...manual.hidden, originalRule],
+    }
+  }
+  return {
+    categories: manual.categories.filter(category => category !== name),
+    assignments,
+    categoryOrder,
+    workspaceOrder,
+    renamed: manual.renamed,
+    hidden: manual.hidden,
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@hfpiao-dsh/dsh-workspace-groups",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "description": "Workspace grouping manager for the DSH web sidebar (category → project → session tree, manual groups, drag-and-drop, rules, search). Community fork of z-col/dsh-workspace-groups for DSH 0.4.0-rc.1.",
   "keywords": [
     "dsh",

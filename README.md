@@ -236,7 +236,7 @@ Published on npm: [`@hfpiao-dsh/dsh-workspace-groups`](https://www.npmjs.com/pac
 
 This automatically:
 
-1. Adds `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.5"` to `dependencies` in
+1. Adds `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.6"` to `dependencies` in
    `~/.dsh/profiles/web/package.json`
 2. Appends `"@hfpiao-dsh/dsh-workspace-groups"` to `dsh.profile.bundles`
 3. Runs pnpm install and validates the bundle layer
@@ -460,7 +460,7 @@ scripts/
 
 ## Verification record
 
-- 0.4.3–0.4.5 (this fork): rebuilt for **DSH 0.4.0-rc.1** — `engines.dsh: ^0.4.0-rc.1`,
+- 0.4.3–0.4.6 (this fork): rebuilt for **DSH 0.4.0-rc.1** — `engines.dsh: ^0.4.0-rc.1`,
   streamed `session.searchStream` folded into `{ items, hasMore }`, session status
   types imported from `dsh-client-ui-session-status`, and renames through
   `sessions.using`; host and client typechecks pass, build passes (including the
@@ -470,6 +470,8 @@ scripts/
   requests, host output has no errors.
   0.4.4 cleans up npm package metadata (author/contributors, description,
   publish registry) and makes README image/link targets absolute for npmjs.com.
+  0.4.6 fixes deleting a group when the overlay still holds assignments for
+  already-deleted workspaces (the Host receives a cleaned overlay).
 - v0.1/v0.2 real-combination verification (headless Chrome + CDP): three-level tree takeover,
   correct classification, expansion persistence, search keeps workspace membership;
   `workspace.json` / session on-disk / official store: zero intrusion.

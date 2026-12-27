@@ -31,6 +31,7 @@ import type { SessionListState, SessionSearchItem } from '@deepseek-ai/dsh-api-s
 import type { WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
 import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
 import {
+  deleteCategoryOverlay,
   displayCategoryKeys,
   moveAfter,
   moveBefore,
@@ -573,31 +574,7 @@ export function GroupsBrowser({
   const confirmGroupDelete = () => {
     if (groupDeleting || groupDeleteTarget === null) return
     const name = groupDeleteTarget
-    const originalRule = originalRuleNameForDisplay(config.categories, manual, name)
-
-    // Every project currently in the group goes to 未分类 (forced, not rule-
-    // reclassified), regardless of how it landed there.
-    const assignments = { ...manual.assignments }
-    for (const workspace of workspaces) {
-      if (resolveCategory(config, manual, workspace.workspaceId, workspace.path, workspace.title) === name) {
-        assignments[workspace.workspaceId] = null
-      }
-    }
-    const workspaceOrder = Object.fromEntries(
-      Object.entries(manual.workspaceOrder).filter(([key]) => key !== name),
-    )
-    const next: NormalizedManual = {
-      ...manual,
-      assignments,
-      workspaceOrder,
-      categoryOrder: manual.categoryOrder.filter(key => key !== name),
-      ...(originalRule !== undefined
-        ? {
-            renamed: Object.fromEntries(Object.entries(manual.renamed).filter(([key]) => key !== originalRule)),
-            hidden: [...manual.hidden, originalRule],
-          }
-        : { categories: manual.categories.filter(c => c !== name) }),
-    }
+    const next = deleteCategoryOverlay(config, manual, name, workspaces)
 
     setGroupDeleting(true)
     setGroupDeleteError(null)

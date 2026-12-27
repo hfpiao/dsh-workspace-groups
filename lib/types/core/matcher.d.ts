@@ -60,3 +60,21 @@ export declare function orderedWorkspaceIds(manual: ManualGroups | undefined, ca
 export declare function moveBefore(list: readonly string[], id: string, beforeId: string | undefined): string[];
 /** Move `id` after `afterId` (undefined = append) within an ordered list. */
 export declare function moveAfter(list: readonly string[], id: string, afterId: string | undefined): string[];
+/** Minimal workspace facts needed to compute a group deletion. */
+export interface CategoryWorkspaceRef {
+    readonly workspaceId: string;
+    readonly path: string;
+    readonly title: string;
+}
+/**
+ * Compute the overlay after deleting a category: every live member becomes
+ * top-level (`null`), stale assignment entries pointing at the deleted category
+ * are dropped, and its order entries are removed. Also updates the rule rename/
+ * hide maps so a deleted rule category stays inert.
+ * @param config - sidecar rules.
+ * @param manual - normalized runtime overlay.
+ * @param name - display key of the category being deleted.
+ * @param workspaces - current live workspaces.
+ * @returns the next normalized overlay.
+ */
+export declare function deleteCategoryOverlay(config: GroupsConfig, manual: Required<ManualGroups>, name: string, workspaces: readonly CategoryWorkspaceRef[]): Required<ManualGroups>;
