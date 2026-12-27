@@ -1,7 +1,7 @@
 {
   "name": "@hfpiao-dsh/dsh-workspace-groups",
-  "version": "0.4.3",
-  "description": "Complete workspace grouping manager for the DSH web sidebar: 分类 → 项目 → 会话 three-level tree, manual group create/rename/delete, drag-and-drop grouping & ordering with insertion indicator, rule-based auto-classification, tree search. Sidecar YAML + runtime overlay, zero core-storage intrusion. Community fork of z-col/dsh-workspace-groups, adapted for DSH 0.4.0-rc.1.",
+  "version": "0.4.4",
+  "description": "Workspace grouping manager for the DSH web sidebar (category → project → session tree, manual groups, drag-and-drop, rules, search). Community fork of z-col/dsh-workspace-groups for DSH 0.4.0-rc.1.",
   "keywords": [
     "dsh",
     "deepseek-harness",
@@ -15,12 +15,22 @@
   ],
   "type": "module",
   "license": "MIT",
-  "author": "zcol (original); hfpiao (DSH 0.4 fork)",
+  "author": {
+    "name": "hfpiao",
+    "url": "https://github.com/hfpiao"
+  },
+  "contributors": [
+    {
+      "name": "zcol",
+      "url": "https://github.com/z-col"
+    }
+  ],
   "homepage": "https://github.com/hfpiao/dsh-workspace-groups#readme",
   "bugs": {
     "url": "https://github.com/hfpiao/dsh-workspace-groups/issues"
   },
   "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
   "repository": {

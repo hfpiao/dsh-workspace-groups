@@ -1,10 +1,11 @@
 <p align="right">
-  <strong>English</strong> · <a href="./README_ZH.md">简体中文</a>
+  <strong>English</strong> · <a href="https://github.com/hfpiao/dsh-workspace-groups/blob/main/README_ZH.md">简体中文</a>
 </p>
 
 # @hfpiao-dsh/dsh-workspace-groups
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+[![npm](https://img.shields.io/npm/v/@hfpiao-dsh/dsh-workspace-groups.svg)](https://www.npmjs.com/package/@hfpiao-dsh/dsh-workspace-groups)
 ![DSH](https://img.shields.io/badge/DSH-0.4.0--rc.1-purple.svg)
 <img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-202724" alt="DeepSeek Harness plugin">
 
@@ -19,13 +20,13 @@
 > **Community fork**: this repository is
 > [`hfpiao/dsh-workspace-groups`](https://github.com/hfpiao/dsh-workspace-groups),
 > forked from [`z-col/dsh-workspace-groups`](https://github.com/z-col/dsh-workspace-groups).
-> Release `0.4.3` migrates the plugin to the **DSH `0.4.0-rc.1`** client contract
+> Releases `0.4.3` and later migrate the plugin to the **DSH `0.4.0-rc.1`** client contract
 > (`engines.dsh: ^0.4.0-rc.1`); earlier DSH releases are not supported by this fork.
 
 
 ## Screenshot
 
-<img src="screenshot.png" alt="@hfpiao-dsh/dsh-workspace-groups workspace grouping manager" width="280" />
+<img src="https://raw.githubusercontent.com/hfpiao/dsh-workspace-groups/main/screenshot.png" alt="@hfpiao-dsh/dsh-workspace-groups workspace grouping manager" width="280" />
 
 ## Features
 
@@ -219,7 +220,7 @@
 > Prerequisite: [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
 > installed (`dsh` available) with a target profile initialized (e.g. the built-in `web`).
 >
-> Version pairing: `0.4.3` of this fork targets the `dsh 0.4.0-rc.1` client
+> Version pairing: `0.4.x` of this fork targets the `dsh 0.4.0-rc.1` client
 > contract (`engines.dsh: ^0.4.0-rc.1`). It uses the streamed
 > `session.searchStream` endpoint (replacing the removed unary `session.search`),
 > reads `SessionStatus` from `dsh-client-ui-session-status`, and keeps the
@@ -231,9 +232,11 @@
 dsh plugin --profile web add @hfpiao-dsh/dsh-workspace-groups
 ```
 
+Published on npm: [`@hfpiao-dsh/dsh-workspace-groups`](https://www.npmjs.com/package/@hfpiao-dsh/dsh-workspace-groups)
+
 This automatically:
 
-1. Adds `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.3"` to `dependencies` in
+1. Adds `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.4"` to `dependencies` in
    `~/.dsh/profiles/web/package.json`
 2. Appends `"@hfpiao-dsh/dsh-workspace-groups"` to `dsh.profile.bundles`
 3. Runs pnpm install and validates the bundle layer
@@ -457,7 +460,7 @@ scripts/
 
 ## Verification record
 
-- 0.4.3 (this fork): rebuilt for **DSH 0.4.0-rc.1** — `engines.dsh: ^0.4.0-rc.1`,
+- 0.4.3–0.4.4 (this fork): rebuilt for **DSH 0.4.0-rc.1** — `engines.dsh: ^0.4.0-rc.1`,
   streamed `session.searchStream` folded into `{ items, hasMore }`, session status
   types imported from `dsh-client-ui-session-status`, and renames through
   `sessions.using`; host and client typechecks pass, build passes (including the
@@ -465,6 +468,8 @@ scripts/
   in an isolated `webtest` profile: plugin row `active`, grouped tree + session tabs
   render, search returns grouped results, console has no errors and no failed
   requests, host output has no errors.
+  0.4.4 cleans up npm package metadata (author/contributors, description,
+  publish registry) and makes README image/link targets absolute for npmjs.com.
 - v0.1/v0.2 real-combination verification (headless Chrome + CDP): three-level tree takeover,
   correct classification, expansion persistence, search keeps workspace membership;
   `workspace.json` / session on-disk / official store: zero intrusion.
@@ -555,4 +560,4 @@ scripts/
 
 ## License
 
-MIT — original `Copyright (c) 2026 zcol`; fork modifications `Copyright (c) 2026 hfpiao`. See [LICENSE](./LICENSE).
+MIT — original `Copyright (c) 2026 zcol`; fork modifications `Copyright (c) 2026 hfpiao`. See [LICENSE](https://github.com/hfpiao/dsh-workspace-groups/blob/main/LICENSE).

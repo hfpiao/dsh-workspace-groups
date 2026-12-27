@@ -1,10 +1,11 @@
 <p align="right">
-  <a href="./README.md">English</a> · <strong>简体中文</strong>
+  <a href="https://github.com/hfpiao/dsh-workspace-groups/blob/main/README.md">English</a> · <strong>简体中文</strong>
 </p>
 
 # @hfpiao-dsh/dsh-workspace-groups
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+[![npm](https://img.shields.io/npm/v/@hfpiao-dsh/dsh-workspace-groups.svg)](https://www.npmjs.com/package/@hfpiao-dsh/dsh-workspace-groups)
 ![DSH](https://img.shields.io/badge/DSH-0.4.0--rc.1-purple.svg)
 <img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-202724" alt="DeepSeek Harness plugin">
 
@@ -16,7 +17,7 @@
 
 > **社区 fork**：本仓库是 [`hfpiao/dsh-workspace-groups`](https://github.com/hfpiao/dsh-workspace-groups)，
 > fork 自 [`z-col/dsh-workspace-groups`](https://github.com/z-col/dsh-workspace-groups)。
-> 版本 `0.4.3` 适配 **DSH `0.4.0-rc.1`** 客户端契约（`engines.dsh: ^0.4.0-rc.1`），
+> 版本 `0.4.3` 起适配 **DSH `0.4.0-rc.1`** 客户端契约（`engines.dsh: ^0.4.0-rc.1`），
 > 不再支持更早的 DSH 版本。
 
 典型场景：多个 DSH 插件项目（SkillsManagePlugins / Documentation-Driven AI Coding /
@@ -25,7 +26,7 @@ DeepSeek峰谷小组件 等）归入一个「DSH 插件」分类文件夹，点�
 
 ## 截图
 
-<img src="screenshot.png" alt="@hfpiao-dsh/dsh-workspace-groups 工作区分组管理" width="280" />
+<img src="https://raw.githubusercontent.com/hfpiao/dsh-workspace-groups/main/screenshot.png" alt="@hfpiao-dsh/dsh-workspace-groups 工作区分组管理" width="280" />
 
 ## 特性
 
@@ -196,10 +197,12 @@ DeepSeek峰谷小组件 等）归入一个「DSH 插件」分类文件夹，点�
 dsh plugin --profile web add @hfpiao-dsh/dsh-workspace-groups
 ```
 
+已发布到 npm：[`@hfpiao-dsh/dsh-workspace-groups`](https://www.npmjs.com/package/@hfpiao-dsh/dsh-workspace-groups)
+
 这会自动：
 
 1. 在 `~/.dsh/profiles/web/package.json` 的 `dependencies` 加入
-   `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.3"`
+   `"@hfpiao-dsh/dsh-workspace-groups": "^0.4.4"`
 2. 在 `dsh.profile.bundles` 末尾追加 `"@hfpiao-dsh/dsh-workspace-groups"`
 3. 运行 pnpm 安装并校验 bundle 层
 
@@ -410,13 +413,15 @@ scripts/
 
 ## 验证记录
 
-- 0.4.3（本 fork）：适配 **DSH 0.4.0-rc.1** —— `engines.dsh: ^0.4.0-rc.1`；
+- 0.4.3–0.4.4（本 fork）：适配 **DSH 0.4.0-rc.1** —— `engines.dsh: ^0.4.0-rc.1`；
   搜索用流式 `session.searchStream` 折叠回 `{ items, hasMore }`；会话状态类型改从
   `dsh-client-ui-session-status` 导入；会话改名改用 `sessions.using`。Host/Client
   两种 typecheck 通过、构建通过（含 client bundle purity 门）、186 个单测全绿
   （vitest，11 个文件）；并在隔离的 `webtest` profile 实测：插件行 `active`，
   分组树与会话标签条正常渲染，搜索返回分组结果，浏览器 console 无错误、无失败请求，
   Host 输出无报错。
+  0.4.4 清理 npm 包元数据（author/contributors、description、publish registry），
+  并把 README 的图片/链接目标改成绝对地址以适配 npmjs.com 显示。
 - v0.1/v0.2 真实组合验证（headless Chrome + CDP 实操）：三层树顶替生效、分类正确、
   展开持久化、搜索保留归属；`workspace.json` / 会话落盘 / 官方 store 零侵入。
 - v0.3 真机验证 24/24（`scripts/verify-groups.mjs`：建组/拖拽/排序/收起/规则分类
@@ -507,4 +512,4 @@ scripts/
 
 ## License
 
-MIT — 原版 `Copyright (c) 2026 zcol`；fork 修改部分 `Copyright (c) 2026 hfpiao`，详见 [LICENSE](./LICENSE)。
+MIT — 原版 `Copyright (c) 2026 zcol`；fork 修改部分 `Copyright (c) 2026 hfpiao`，详见 [LICENSE](https://github.com/hfpiao/dsh-workspace-groups/blob/main/LICENSE)。
